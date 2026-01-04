@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import { ThemeProvider } from "../components/theme-provider";
 import Header from "../components/Header";
 import React from "react";
+import Script from "next/script";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -48,20 +49,22 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
-        {/* GOOGLE ANALYTICS */}
-        <script
-          async
+        {/* GOOGLE ANALYTICS (GA4) — forma correta para App Router */}
+        <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-VRSWVBCV96"
-        ></script>
+          strategy="afterInteractive"
+        />
 
-        <script id="gtag-init">
+        <Script id="ga4-init" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-VRSWVBCV96');
+            gtag('config', 'G-VRSWVBCV96', {
+              page_path: window.location.pathname,
+            });
           `}
-        </script>
+        </Script>
         {/* FIM GOOGLE ANALYTICS */}
       </head>
 
@@ -78,11 +81,11 @@ export default function RootLayout({
           </div>
 
           <footer className="w-full border-t border-border py-4 mt-8 text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} <strong>Radar Taubaté</strong> — Plataforma Independente de Inteligência Pública
+            © {new Date().getFullYear()}{" "}
+            <strong>Radar Taubaté</strong> — Plataforma Independente de Inteligência Pública
           </footer>
         </ThemeProvider>
       </body>
     </html>
   );
 }
-
